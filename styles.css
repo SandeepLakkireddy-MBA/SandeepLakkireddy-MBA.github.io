@@ -405,12 +405,56 @@ h3 {
 
 .contact-list a { font-weight: 700; }
 
+.gallery:not(:has(img)),
+.photo-slot:not(:has(img)) {
+  display: none;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.gallery img,
+.photo-slot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--paper-2);
+}
+
+.quote {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--copper);
+  background: var(--paper-2);
+}
+
+.quote p { margin: 0; }
+
+.quote footer {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+  margin-top: 0.8rem;
+}
+
 @media (max-width: 860px) {
   .hero-grid,
   .split,
   .proof,
   .work-grid,
-  .card-grid {
+  .card-grid,
+  .gallery {
     grid-template-columns: 1fr;
   }
 

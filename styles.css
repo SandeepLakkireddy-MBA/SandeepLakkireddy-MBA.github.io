@@ -417,13 +417,140 @@ h3 {
   margin-top: 1.2rem;
 }
 
-.gallery img,
-.photo-slot img {
+.gallery figure,
+.photo-slot {
+  margin: 0;
+}
+
+.gallery a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.gallery img {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 20%;
   background: var(--paper-2);
+}
+
+.photo-slot img {
+  width: 100%;
+  height: auto;
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.gallery figcaption,
+.photo-slot figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.photo-wall {
+  padding-bottom: 3.2rem;
+  overflow: hidden;
+}
+
+.photo-wall-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.2rem;
+}
+
+.photo-wall-head .section-head {
+  margin-bottom: 1.4rem;
+}
+
+.photo-wall-toggle {
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  margin-bottom: 1.4rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-wall-toggle:hover {
+  background: var(--paper-2);
+}
+
+.photo-wall-stage {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.photo-wall-row {
+  overflow: hidden;
+  padding: 0.2rem 0;
+}
+
+.photo-wall.is-offscreen .photo-wall-mover {
+  animation-play-state: paused;
+}
+
+.photo-wall-mover {
+  display: flex;
+  width: max-content;
+  animation: photo-wall-scroll 78s linear infinite;
+}
+
+.photo-wall-row-reverse .photo-wall-mover {
+  animation-direction: reverse;
+  animation-duration: 92s;
+}
+
+.photo-wall-row:hover .photo-wall-mover,
+.photo-wall-row:focus-within .photo-wall-mover,
+.photo-wall.is-paused .photo-wall-mover {
+  animation-play-state: paused;
+}
+
+.photo-wall-track {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem 0.35rem 0;
+  list-style: none;
+}
+
+.photo-wall-track a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.photo-wall-track img {
+  width: auto;
+  height: 11.25rem;
+  max-width: none;
+  object-fit: cover;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+@keyframes photo-wall-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.case-photo {
+  margin: 1.2rem 0 0;
+}
+
+.case-photo img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
 }
 
 .quote {
@@ -479,6 +606,15 @@ h3 {
   .footer { display: grid; }
 
   h1 { max-width: none; }
+
+  .photo-wall-head {
+    display: grid;
+    align-items: start;
+  }
+
+  .photo-wall-track img {
+    height: 8.6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -486,5 +622,32 @@ h3 {
   *, *::before, *::after {
     transition: none !important;
     animation: none !important;
+  }
+
+  .photo-wall-toggle,
+  .photo-wall-track[aria-hidden="true"] {
+    display: none;
+  }
+
+  .photo-wall-row,
+  .photo-wall-stage {
+    overflow: visible;
+  }
+
+  .photo-wall-mover,
+  .photo-wall-track {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+    max-width: min(var(--max), calc(100% - 2.4rem));
+    margin-inline: auto;
+  }
+
+  .photo-wall-track {
+    padding-inline: 0;
+  }
+
+  .photo-wall-track img {
+    height: 9.5rem;
   }
 }

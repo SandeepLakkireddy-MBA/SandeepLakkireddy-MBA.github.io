@@ -1,55 +1,28 @@
-const body = document.body;
-const navToggle = document.querySelector(".nav-toggle");
-const navLinks = document.querySelectorAll(".site-nav a");
-const contactForm = document.querySelector("#contact-form");
+const header = document.querySelector(".site-header");
+const toggle = document.querySelector(".nav-toggle");
 const year = document.querySelector("[data-year]");
 
 if (year) {
-  year.textContent = new Date().getFullYear();
+  year.textContent = String(new Date().getFullYear());
 }
 
-if (navToggle) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = body.classList.toggle("nav-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
+if (toggle && header) {
+  toggle.addEventListener("click", () => {
+    const open = header.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded", String(open));
   });
-}
 
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    body.classList.remove("nav-open");
-    navToggle?.setAttribute("aria-expanded", "false");
+  header.querySelectorAll(".site-nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      header.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
   });
-});
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    body.classList.remove("nav-open");
-    navToggle?.setAttribute("aria-expanded", "false");
-  }
-});
-
-if (contactForm) {
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(contactForm);
-    const firstName = String(formData.get("firstName") || "").trim();
-    const lastName = String(formData.get("lastName") || "").trim();
-    const contactInfo = String(formData.get("contactInfo") || "").trim();
-    const message = String(formData.get("message") || "").trim();
-    const fullName = [firstName, lastName].filter(Boolean).join(" ");
-
-    const subject = `Portfolio message from ${fullName || "a visitor"}`;
-    const bodyLines = [
-      `First name: ${firstName}`,
-      `Last name: ${lastName}`,
-      `Contact: ${contactInfo}`,
-      "",
-      "Message:",
-      message,
-    ];
-
-    window.location.href = `mailto:sandeepr22054@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      header.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
   });
 }

@@ -1,11 +1,21 @@
-# Sandeep Lakkireddy Portfolio
+# Sandeep Lakkireddy portfolio
 
-Static GitHub Pages site for Sandeep Lakkireddy, focused on product operations, analytics, AI-enabled workflows, and strategy/business operations.
+Static site for GitHub Pages. No build step.
 
-## Local Preview
+## Local preview
 
-Open `index.html` in a browser, or serve this folder with any static server.
+From this folder:
 
-## GitHub Pages Deployment
+```bash
+python3 -m http.server 8080
+```
 
-Deploy by placing these files at the root of the `SandeepLakkireddy-MBA.github.io` repository and enabling GitHub Pages from the `main` branch root.
+Then open http://127.0.0.1:8080/
+
+Relative asset paths also work if the folder is served from any static server.
+
+## Publishing
+
+The live site publishes from the `main` branch root. Other branches do not deploy unless Pages settings are changed.
+
+This redesign is on a review branch and is not the live site.

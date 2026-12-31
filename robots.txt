@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sandeeplakkireddy-mba.github.io/sitemap.xml
